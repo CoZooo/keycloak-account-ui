@@ -27,6 +27,8 @@ type Environment = {
     logo: string;
     /** The URL to be followed when the logo is clicked. */
     logoUrl: string;
+    /** Whether dark mode is enabled for the realm. */
+    darkMode: boolean;
     /** The scopes to be requested when sending authorization requests*/
     scope?: string;
 
@@ -279,6 +281,7 @@ function init(params: { kcContext: KcContextLike }) {
         resourceUrl,
         logo: "",
         logoUrl: referrerUrl === undefined ? "/" : referrerUrl.replace("_hash_", "#"),
+        darkMode: kcContext.darkMode !== false,
         scope: kcContext.scope ?? "",
         baseUrl: `${kcContext.baseUrl.scheme}:${kcContext.baseUrl.rawSchemeSpecificPart}`,
         locale: kcContext.locale,

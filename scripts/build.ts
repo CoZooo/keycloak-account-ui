@@ -484,23 +484,27 @@ import { getHash } from "./tools/getHash";
 
                             const name_keycloakify = name.replace("@keycloak", "@keycloakify");
 
-                            const version_keycloakify = (
+                            const keycloakifyVersions = (
                                 JSON.parse(
                                     child_process
                                         .execSync(`npm show ${name_keycloakify} versions --json`)
                                         .toString("utf8")
                                         .trim()
                                 ) as string[]
-                            )
-                                .reverse()
-                                .find(version_keycloakify =>
+                            ).reverse();
+
+                            const version_keycloakify =
+                                keycloakifyVersions.find(version_keycloakify =>
                                     version_keycloakify.startsWith(
                                         keycloakVersion
                                             .split(".")
                                             .map(n => n.padStart(2, "0"))
                                             .join("")
                                     )
-                                );
+                                ) ??
+                                // keycloakify has not published a repackaging matching this
+                                // Keycloak release yet; use the most recent published one.
+                                keycloakifyVersions[0];
 
                             assert(version_keycloakify !== undefined);
 

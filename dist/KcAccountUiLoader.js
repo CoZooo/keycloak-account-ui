@@ -106,6 +106,7 @@ function init(params) {
         resourceUrl,
         logo: "",
         logoUrl: referrerUrl === undefined ? "/" : referrerUrl.replace("_hash_", "#"),
+        darkMode: kcContext.darkMode !== false,
         scope: (_a = kcContext.scope) !== null && _a !== void 0 ? _a : "",
         baseUrl: `${kcContext.baseUrl.scheme}:${kcContext.baseUrl.rawSchemeSpecificPart}`,
         locale: kcContext.locale,

@@ -41,3 +41,9 @@ jspm_packages
 .DS_Store
 /dist/tsconfig.tsbuildinfo
 /keycloakify-starter
+
+# Local preview harness (not part of the theme package)
+/.preview
+
+# Packaged Keycloak theme release artifacts (built with keycloakify)
+/release/
